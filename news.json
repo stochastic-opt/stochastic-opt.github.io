@@ -1,5 +1,33 @@
 [
   {
+    "date": "2026-11",
+    "category": "labnews",
+    "title": {
+      "en": "Taehun Park and Tae Yoon Kim Joined as Undergraduate Researchers",
+      "ko": "박태훈, 김태윤 학부연구생 합류"
+    },
+    "description": {
+      "en": "Taehun Park and Tae Yoon Kim joined SOL Lab as undergraduate researchers.",
+      "ko": "박태훈, 김태윤 학생이 SOL Lab에 학부연구생으로 합류했습니다."
+    },
+    "images": []
+  },
+
+  {
+    "date": "2026-11",
+    "category": "conference",
+    "title": {
+      "en": "Poster Presentation at the 2026 INFORMS Conference by Changbae Seo",
+      "ko": "서창배 석사과정, 2026 INFORMS 학회 포스터 발표"
+    },
+    "description": {
+      "en": "Changbae Seo, a master’s student, presented a poster titled \"Stochastic Dual Dynamic Programming for Multistage Distributionally Robust Optimization with Phi-Divergence\" at the 2026 INFORMS conference in San Francisco, USA.",
+      "ko": "서창배 석사과정 학생이 미국 샌프란시스코에서 열린 2026 INFORMS 학회에서 \"Stochastic Dual Dynamic Programming for Multistage Distributionally Robust Optimization with Phi-Divergence\" 주제로 포스터 발표를 하였습니다."
+    },
+    "images": []
+  },
+
+  {
     "date": "2026-09",
     "category": "conference",
     "title": {
