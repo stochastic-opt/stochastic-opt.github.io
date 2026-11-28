@@ -603,7 +603,7 @@ function toggleContactInfo() {
 
 <!-- Centered Image Modal -->
 <div id="imageModal" class="fixed inset-0 bg-black bg-opacity-80 hidden z-50">
-  <div class="flex justify-center items-center w-full h-full">
+  <div class="flex justify-center items-center w-full h-full" onclick="if (event.target === this) closeModal()">
     <div class="relative">
       <img
         id="modalImage"
@@ -613,16 +613,39 @@ function toggleContactInfo() {
       />
       <button
         onclick="closeModal()"
+        aria-label="Close photo"
         class="absolute top-2 right-2 text-white text-3xl font-bold hover:text-red-400"
       >
         &times;
       </button>
     </div>
   </div>
+  <button id="photoPrevious" onclick="changePhoto(-1)" aria-label="Previous photo" class="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-black bg-opacity-50 px-4 py-2 text-white text-3xl">&#10094;</button>
+  <button id="photoNext" onclick="changePhoto(1)" aria-label="Next photo" class="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-black bg-opacity-50 px-4 py-2 text-white text-3xl">&#10095;</button>
+  <p id="photoCounter" class="absolute bottom-2 inset-x-0 text-center text-white text-sm" aria-live="polite"></p>
 </div>
 <script>
+  const iraqPhotos = [1, 2, 3].map(index => `../images/career/memories/roka_${index}_thumb.jpg`);
+  let activePhotos = [];
+  let activePhotoIndex = 0;
+
+  function showPhoto() {
+    document.getElementById('modalImage').src = activePhotos[activePhotoIndex];
+    document.getElementById('modalImage').alt = `Photo ${activePhotoIndex + 1} of ${activePhotos.length}`;
+    document.getElementById('photoCounter').textContent = activePhotos.length > 1 ? `${activePhotoIndex + 1} / ${activePhotos.length}` : '';
+    document.getElementById('photoPrevious').hidden = activePhotos.length < 2;
+    document.getElementById('photoNext').hidden = activePhotos.length < 2;
+  }
+
+  function changePhoto(direction) {
+    activePhotoIndex = (activePhotoIndex + direction + activePhotos.length) % activePhotos.length;
+    showPhoto();
+  }
+
   function openModal(imgSrc) {
-    document.getElementById('modalImage').src = imgSrc;
+    activePhotos = iraqPhotos.includes(imgSrc) ? iraqPhotos : [imgSrc];
+    activePhotoIndex = activePhotos.indexOf(imgSrc);
+    showPhoto();
     document.getElementById('imageModal').classList.remove('hidden');
     document.body.classList.add('overflow-hidden');
   }
@@ -640,10 +663,26 @@ function toggleContactInfo() {
 
   // 👉 Close modal on ESC key
   document.addEventListener('keydown', function (e) {
+    if (document.getElementById('imageModal').classList.contains('hidden')) return;
     if (e.key === 'Escape') {
       closeModal();
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      changePhoto(e.key === 'ArrowLeft' ? -1 : 1);
     }
   });
+
+  let photoTouchStart = null;
+  const photoModal = document.getElementById('imageModal');
+  photoModal.addEventListener('touchstart', e => {
+    photoTouchStart = e.touches.length === 1 ? e.touches[0].clientX : null;
+  }, { passive: true });
+  photoModal.addEventListener('touchend', e => {
+    if (photoTouchStart === null) return;
+    const distance = e.changedTouches[0].clientX - photoTouchStart;
+    if (Math.abs(distance) > 50) changePhoto(distance < 0 ? 1 : -1);
+    photoTouchStart = null;
+  }, { passive: true });
 </script>
 </body>
 </html>
