@@ -1,5 +1,25 @@
 [
   {
+    "date": "2026-12",
+    "category": "conference",
+    "title": {
+      "en": "SOL Lab Students Attended the 2026 Fall KIIE Conference",
+      "ko": "SOL Lab 학생들, 2026 추계 대한산업공학회 참가"
+    },
+    "description": {
+      "en": "Alina Ugay, Changbae Seo, Haechan Seo, Emin Cal, Seongyoon Jeon, and Eunbin Cho attended the 2026 Fall Korean Institute of Industrial Engineers (KIIE) Conference in Busan, Korea.",
+      "ko": "우가이 알리나, 서창배, 서해찬, Emin Cal, 전성윤, 조은빈 학생이 부산에서 열린 2026 추계 대한산업공학회에 참가했습니다."
+    },
+    "images": [
+      "/images/lab_activity/202612_kiie/IMG_9752.jpg",
+      "/images/lab_activity/202612_kiie/1000025375.jpg",
+      "/images/lab_activity/202612_kiie/1000009662.jpg",
+      "/images/lab_activity/202612_kiie/1000025377.jpg",
+      "/images/lab_activity/202612_kiie/1000025374.jpg"
+    ]
+  },
+
+  {
     "date": "2026-11",
     "category": "labnews",
     "title": {
